@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Royal Union | Shivansh &amp; Shivani</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&amp;family=Great+Vibes&amp;family=Manrope:wght@300;400;600&amp;family=Pinyon+Script&amp;family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "pista-light": "#f1f7ed",
+              "pista-muted": "#e2ebd9",
+              "pista-dark": "#2D3E33",
+              "gold-primary": "#c5a059",
+              "gold-glow": "#d4af37",
+              "royal-dark": "#1a1c1a",
+            },
+            fontFamily: {
+              "royal": ["Playfair Display", "serif"],
+              "cursive": ["Great Vibes", "cursive"],
+              "ornate": ["Pinyon Script", "cursive"],
+              "body": ["Manrope", "sans-serif"],
+              "serif-elegant": ["Cormorant Garamond", "serif"],
+            },
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+      }
+      
+      @keyframes goldPulse {
+        0% { box-shadow: 0 0 15px rgba(197, 160, 89, 0.3), inset 0 0 10px rgba(197, 160, 89, 0.2); }
+        50% { box-shadow: 0 0 30px rgba(197, 160, 89, 0.6), inset 0 0 15px rgba(197, 160, 89, 0.4); }
+        100% { box-shadow: 0 0 15px rgba(197, 160, 89, 0.3), inset 0 0 10px rgba(197, 160, 89, 0.2); }
+      }
+
+      .glowing-gold-border {
+        position: relative;
+        border: 2px solid #c5a059;
+        animation: goldPulse 4s infinite ease-in-out;
+      }
+      
+      .glowing-gold-border::after {
+        content: '';
+        position: absolute;
+        top: 6px; left: 6px; right: 6px; bottom: 6px;
+        border: 1px solid rgba(197, 160, 89, 0.4);
+        pointer-events: none;
+      }
+
+      .bg-pista-texture {
+        background-color: #f1f7ed;
+        background-image: radial-gradient(#e2ebd9 1.5px, transparent 1.5px);
+        background-size: 60px 60px;
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      
+      .reveal.active {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Curtain System Styles */
+      #curtain-wrapper {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 9999;
+        overflow: hidden;
+        pointer-events: auto;
+        cursor: pointer;
+      }
+
+      .curtain-panel {
+        position: absolute;
+        top: 0;
+        height: 100%;
+        width: 50.5%;
+        background-color: #2D3E33;
+        transition: transform 2.2s cubic-bezier(0.645, 0.045, 0.355, 1);
+        z-index: 10001;
+        box-shadow: 0 0 50px rgba(0,0,0,0.5);
+      }
+
+      .curtain-left {
+        left: 0;
+        border-right: 1px solid rgba(197, 160, 89, 0.3);
+      }
+
+      .curtain-right {
+        right: 0;
+        border-left: 1px solid rgba(197, 160, 89, 0.3);
+      }
+
+      .top-drape {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 15vh;
+        background-color: #2D3E33;
+        z-index: 10002;
+        border-bottom: 3px double #c5a059;
+        transition: transform 1.8s cubic-bezier(0.645, 0.045, 0.355, 1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .dark-overlay {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle, transparent 20%, rgba(0,0,0,0.5) 100%);
+        z-index: 10003;
+        pointer-events: none;
+      }
+
+      /* Gold Seal Styles */
+      .gold-seal {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 100px;
+        height: 100px;
+        background: radial-gradient(circle at 30% 30%, #f9f0d3 0%, #c5a059 50%, #8e6b2e 100%);
+        border-radius: 50%;
+        z-index: 10005;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 
+            0 10px 20px rgba(0,0,0,0.4),
+            inset 0 -2px 5px rgba(0,0,0,0.3),
+            inset 0 2px 5px rgba(255,255,255,0.4);
+        border: 2px solid #8e6b2e;
+        transition: opacity 0.8s ease, transform 1s ease;
+      }
+
+      .gold-seal::before {
+        content: '';
+        position: absolute;
+        inset: 4px;
+        border-radius: 50%;
+        border: 1px solid rgba(0,0,0,0.15);
+      }
+
+      .seal-initials {
+        font-family: 'Playfair Display', serif;
+        font-weight: 700;
+        font-size: 2.2rem;
+        color: #5d451a;
+        text-shadow: 1px 1px 1px rgba(255,255,255,0.3);
+        letter-spacing: -2px;
+      }
+
+      .opened .curtain-left { transform: translateX(-100%); }
+      .opened .curtain-right { transform: translateX(100%); }
+      .opened .top-drape { transform: translateY(-100%); }
+      .opened .gold-seal { opacity: 0; transform: translate(-50%, -50%) scale(0.8); }
+      .opened { pointer-events: none !important; visibility: hidden; transition: visibility 0s 2.2s; }
+
+      /* Heart Collage Styles */
+      .heart-container {
+        position: relative;
+        height: 600px;
+        width: 100%;
+        max-width: 800px;
+        margin: 0 auto;
+        overflow: hidden;
+      }
+
+      .heart-image {
+        position: absolute;
+        width: 120px;
+        height: 120px;
+        object-fit: cover;
+        border: 3px solid white;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        opacity: 0;
+        bottom: -150px;
+        left: 50%;
+        transform: translateX(-50%);
+        transition: all 2s cubic-bezier(0.34, 1.56, 0.64, 1);
+        z-index: 10;
+        border-radius: 4px;
+      }
+
+      .heart-container.active .heart-image {
+        opacity: 1;
+      }
+
+      /* Heart formation coordinates */
+      .heart-container.active .img-1 { bottom: 350px; left: 50%; transform: translateX(-50%); transition-delay: 0.1s; }
+      .heart-container.active .img-2 { bottom: 280px; left: 35%; transform: translateX(-50%); transition-delay: 0.2s; }
+      .heart-container.active .img-3 { bottom: 280px; left: 65%; transform: translateX(-50%); transition-delay: 0.3s; }
+      .heart-container.active .img-4 { bottom: 180px; left: 25%; transform: translateX(-50%); transition-delay: 0.4s; }
+      .heart-container.active .img-5 { bottom: 180px; left: 75%; transform: translateX(-50%); transition-delay: 0.5s; }
+      .heart-container.active .img-6 { bottom: 80px; left: 35%; transform: translateX(-50%); transition-delay: 0.6s; }
+      .heart-container.active .img-7 { bottom: 80px; left: 65%; transform: translateX(-50%); transition-delay: 0.7s; }
+      .heart-container.active .img-8 { bottom: 10px; left: 50%; transform: translateX(-50%); transition-delay: 0.8s; }
+      .heart-container.active .img-9 { bottom: 420px; left: 40%; transform: translateX(-50%); transition-delay: 0.9s; }
+      .heart-container.active .img-10 { bottom: 420px; left: 60%; transform: translateX(-50%); transition-delay: 1.0s; }
+
+      .card-hover:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+      }
+      
+      body.lock-scroll {
+        overflow: hidden;
+      }
+    </style>
+</head>
+<body class="bg-pista-texture text-royal-dark font-body selection:bg-gold-primary selection:text-white lock-scroll">
+<!-- Curtain Overlay -->
+<div id="curtain-wrapper" onclick="openCurtains()">
+<div class="dark-overlay"></div>
+<div class="top-drape">
+<div class="flex items-center gap-4">
+<div class="h-[1px] w-8 md:w-16 bg-gold-primary"></div>
+<span class="material-symbols-outlined text-gold-primary" style="font-variation-settings: 'FILL' 1;">star</span>
+<div class="h-[1px] w-8 md:w-16 bg-gold-primary"></div>
+</div>
+</div>
+<div class="curtain-panel curtain-left"></div>
+<div class="curtain-panel curtain-right"></div>
+<div class="gold-seal">
+<span class="seal-initials">S &amp; S</span>
+</div>
+</div>
+<main class="min-h-screen py-12 md:py-24 px-4 md:px-8 flex flex-col items-center">
+<!-- Hero Invitation Section -->
+<section class="reveal w-full max-w-5xl bg-white/60 backdrop-blur-sm glowing-gold-border shadow-2xl relative overflow-hidden mb-16">
+<div class="p-8 md:p-24 text-center space-y-12 relative z-10">
+<!-- Royal Crest -->
+<div class="flex flex-col items-center gap-6">
+<span class="material-symbols-outlined text-gold-primary text-6xl" data-icon="auto_awesome" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<div class="h-[1.5px] w-32 bg-gradient-to-r from-transparent via-gold-primary to-transparent"></div>
+</div>
+<!-- Main Invitation -->
+<div class="max-w-3xl mx-auto space-y-8">
+<p class="font-royal text-gold-primary uppercase tracking-[0.4em] text-sm font-semibold">You are cordially invited</p>
+<h1 class="font-cursive text-4xl md:text-6xl text-royal-dark leading-tight px-4">
+                    "We cordially invite you to bless this beautiful couple for their forever. Let's make their day more special with our blessings."
+                </h1>
+</div>
+<!-- The Couple -->
+<div class="grid grid-cols-1 md:grid-cols-11 gap-4 items-center py-12">
+<div class="md:col-span-5 text-center md:text-right space-y-3 reveal" style="transition-delay: 0.2s">
+<h2 class="font-ornate text-6xl md:text-8xl text-royal-dark">Shivansh</h2>
+<p class="font-body text-gold-primary uppercase tracking-[0.2em] text-xs font-bold pt-2">S/o Mr. &amp; Mrs. Gupta</p>
+</div>
+<div class="md:col-span-1 flex justify-center py-4 md:py-0">
+<span class="font-cursive text-6xl md:text-8xl text-gold-primary/30">&amp;</span>
+</div>
+<div class="md:col-span-5 text-center md:text-left space-y-3 reveal" style="transition-delay: 0.4s">
+<h2 class="font-ornate text-6xl md:text-8xl text-royal-dark">Shivani</h2>
+<p class="font-body text-gold-primary uppercase tracking-[0.2em] text-xs font-bold pt-2">D/o Mr. &amp; Mrs. Singh</p>
+</div>
+</div>
+<!-- Divider -->
+<div class="flex justify-center items-center gap-8 py-4">
+<div class="h-[1px] flex-1 bg-gold-primary/20"></div>
+<span class="material-symbols-outlined text-gold-primary" data-icon="auto_fix_high">auto_fix_high</span>
+<div class="h-[1px] flex-1 bg-gold-primary/20"></div>
+</div>
+</div>
+</section>
+<!-- Details Section -->
+<div class="w-full max-w-7xl grid grid-cols-1 md:grid-cols-3 gap-10">
+<!-- Date Card -->
+<div class="reveal card-hover bg-white/40 p-12 text-center space-y-6 flex flex-col items-center border border-gold-primary/10 hover:border-gold-primary/40 transition-all duration-700 shadow-sm" style="transition-delay: 0.1s">
+<span class="material-symbols-outlined text-gold-primary text-5xl" data-icon="calendar_month">calendar_month</span>
+<h3 class="font-body text-xs uppercase tracking-[0.3em] text-gold-primary font-bold">The Date</h3>
+<p class="font-royal text-3xl text-royal-dark font-bold">November 11th<br/>2027</p>
+</div>
+<!-- Venue Card -->
+<div class="reveal card-hover bg-white p-12 text-center space-y-8 flex flex-col items-center shadow-2xl relative transition-all duration-700" style="transition-delay: 0.3s">
+
+  <!-- Border -->
+  <div class="absolute inset-0 border-[6px] border-pista-light m-2 pointer-events-none"></div>
+
+  <!-- Icon -->
+  <span class="material-symbols-outlined text-gold-primary text-5xl">
+    location_on
+  </span>
+
+  <!-- Title -->
+  <h3 class="font-body text-xs uppercase tracking-[0.3em] text-gold-primary font-bold">
+    The Venue
+  </h3>
+
+  <!-- Venue Name -->
+  <p class="font-royal text-3xl text-royal-dark font-bold">
+    Scorpio Club,<br/>Lucknow
+  </p>
+
+  <!-- Venue Image -->
+  <div class="w-full pt-4">
+    <div class="aspect-video rounded-lg overflow-hidden shadow-lg group">
+      <img 
+        src="https://lh3.googleusercontent.com/EafBYjODeYzj_KCZoulHqF_rcAc3M22-Z4TxjQ5-bOpPWaUGYJqYhveohs9L3Pv1tyGeKvGjkN9_HyLkLq8LEROh6g=w982-h656-l80-e31"
+        alt="Scorpio Club Lucknow"
+        class="w-full h-full object-cover transform group-hover:scale-110 transition duration-700"
+      />
+    </div>
+  </div>
+
+  <!-- Get Directions Button -->
+  <a 
+    href="https://www.google.com/maps/search/?api=1&query=Scorpio+Club+Lucknow"
+    target="_blank"
+    class="mt-6 px-8 py-3 bg-gold-primary text-white text-sm tracking-widest uppercase rounded-full shadow-lg hover:scale-105 hover:shadow-xl transition-all duration-300"
+  >
+    Get Directions
+  </a>
+
+</div>
+<!-- Time Card -->
+<div class="reveal card-hover bg-white/40 p-12 text-center space-y-6 flex flex-col items-center border border-gold-primary/10 hover:border-gold-primary/40 transition-all duration-700 shadow-sm" style="transition-delay: 0.5s">
+<span class="material-symbols-outlined text-gold-primary text-5xl" data-icon="history_toggle_off">history_toggle_off</span>
+<h3 class="font-body text-xs uppercase tracking-[0.3em] text-gold-primary font-bold">The Ceremony</h3>
+<p class="font-royal text-3xl text-royal-dark font-bold">Baraat: 6:00 PM<br/>Dinner: 8:00 PM</p>
+</div>
+</div>
+<!-- Our Story Section -->
+<section class="w-full max-w-4xl mt-24 py-20 px-6 md:px-16 bg-white/50 backdrop-blur-md border-y border-gold-primary/20 shadow-inner relative">
+  <div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-pista-texture px-8 py-2">
+    <span class="material-symbols-outlined text-gold-primary text-3xl" style="font-variation-settings: 'FILL' 1;">favorite</span>
+  </div>
+
+  <div class="text-center space-y-12">
+    
+    <!-- Heading -->
+    <div class="space-y-4">
+      <h3 class="font-cursive text-6xl text-gold-primary reveal">Our Story</h3>
+      <div class="h-px w-24 bg-gold-primary/30 mx-auto"></div>
+    </div>
+
+    <!-- Content -->
+    <div class="space-y-8 text-royal-dark font-serif-elegant leading-relaxed text-xl md:text-2xl font-light italic">
+      
+      <p class="reveal">
+        Every love story begins in its own beautiful way… and theirs began with a simple “Hi” on WhatsApp.
+      </p>
+
+      <p class="reveal">
+        <span class="font-cursive text-3xl text-gold-primary block mb-2 not-italic">
+          Shivansh & Shivani
+        </span>
+        started as two strangers, unaware of the journey destiny had planned for them.
+      </p>
+
+      <p class="reveal">
+        What felt ordinary soon became meaningful—conversations turned into comfort, and moments into memories.
+      </p>
+
+      <p class="reveal">
+        Through ups and downs, misunderstandings and smiles, they always found their way back to each other.
+      </p>
+
+      <p class="reveal py-3">
+        <span class="font-royal font-bold text-2xl uppercase tracking-widest text-gold-primary not-italic">
+          Because some connections are meant to last.
+        </span>
+      </p>
+
+      <p class="reveal">
+        Today, they celebrate a bond built on love, trust, and choosing each other—every single day.
+      </p>
+
+      <p class="reveal text-royal-dark/80">
+        With hearts full of love, Shivansh and Shivani invite you to be a part of their forever.
+      </p>
+
+      <!-- Footer line -->
+      <div class="reveal pt-6">
+        <div class="flex justify-center items-center gap-4">
+          <div class="h-[1px] w-8 bg-gold-primary/40"></div>
+          <p class="text-3xl font-cursive text-gold-primary">✨ Join us in celebrating their special day ✨</p>
+          <div class="h-[1px] w-8 bg-gold-primary/40"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+<!-- Heart Collage Gallery Section -->
+<section class="reveal w-full max-w-7xl mt-12 py-16 overflow-hidden">
+<div class="text-center mb-12">
+<h3 class="font-cursive text-5xl text-gold-primary mb-2">Our Moments</h3>
+<p class="font-royal text-sm uppercase tracking-[0.4em] text-royal-dark/60">A Journey of Love</p>
+</div>
+<div class="heart-container reveal" id="heartGallery">
+<!-- 10 Images forming a heart shape -->
+<img alt="Memory 1" class="heart-image img-1" src="https://i.pinimg.com/736x/6b/22/9c/6b229ca8b8371c6a37071b0fff6e52c5.jpg"/>
+<img alt="Memory 2" class="heart-image img-2" src="https://i.pinimg.com/1200x/ec/de/74/ecde746dedc23410debbdded7bd67c18.jpg "/>
+<img alt="Memory 3" class="heart-image img-3" src="https://i.pinimg.com/736x/3b/3c/c4/3b3cc4ca8d82c71bb9b87fb8b5cead3b.jpg "/>
+<img alt="Memory 4" class="heart-image img-4" src=" https://i.pinimg.com/736x/6a/1e/98/6a1e981de5c4411f39692cbadcdfb5d6.jpg"/>
+<img alt="Memory 5" class="heart-image img-5" src="https://i.pinimg.com/736x/e2/3a/00/e23a0044002d411744d46bac4024c0c9.jpg"/>
+<img alt="Memory 6" class="heart-image img-6" src="https://i.pinimg.com/736x/a1/71/68/a17168e724649542dc43bca2d32c0f00.jpg"/>
+<img alt="Memory 7" class="heart-image img-7" src="https://i.pinimg.com/736x/18/4e/ee/184eeea9783f85a0b2516dc943d7836b.jpg "/>
+<img alt="Memory 8" class="heart-image img-8" src=" https://i.pinimg.com/736x/7e/93/2f/7e932fd15e69a8bce9a526be2538ff33.jpg"/>
+<img alt="Memory 9" class="heart-image img-9" src="https://i.pinimg.com/1200x/a0/f4/91/a0f491b4d6d9934c482562d9aad142ba.jpg"/>
+<img alt="Memory 10" class="heart-image img-10" src=" https://i.pinimg.com/736x/5d/ca/ad/5dcaadd8db8d199be21bd7833ef0249d.jpg"/>
+</div>
+</section>
+<!-- Closing Message -->
+<div class="reveal py-24 text-center space-y-4">
+<p class="font-cursive text-5xl text-gold-primary">With Love,</p>
+<p class="font-royal text-xl text-royal-dark font-bold tracking-widest uppercase">The Gupta &amp; Singh Families</p>
+</div>
+</main>
+<script>
+    function openCurtains() {
+        const wrapper = document.getElementById('curtain-wrapper');
+        wrapper.classList.add('opened');
+        document.body.classList.remove('lock-scroll');
+        
+        // Initial check for reveals after opening
+        setTimeout(reveal, 500);
+    }
+
+    function reveal() {
+        var reveals = document.querySelectorAll(".reveal");
+        var heartContainer = document.getElementById("heartGallery");
+
+        for (var i = 0; i < reveals.length; i++) {
+            var windowHeight = window.innerHeight;
+            var elementTop = reveals[i].getBoundingClientRect().top;
+            var elementVisible = 100;
+
+            if (elementTop < windowHeight - elementVisible) {
+                reveals[i].classList.add("active");
+                if(reveals[i] === heartContainer) {
+                    heartContainer.classList.add("active");
+                }
+            }
+        }
+    }
+
+    window.addEventListener("scroll", reveal);
+    // Trigger initially
+    window.addEventListener("load", reveal);
+</script>
+</body></html>
